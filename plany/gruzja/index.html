@@ -8,186 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap">
-<style>
-/* Styl strony głównej "Podróż niedroga": terminal, czerń, JetBrains Mono */
-:root{
-  --bg:#000000; --fg:#f2f2f2; --dim:#8a8a8a; --faint:#3a3a3a; --line:#1f1f1f; --card:#0a0a0a;
-  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:56px}
-html,body{background:var(--bg);color:var(--fg)}
-body{margin:0;font-family:var(--mono);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-::selection{background:var(--fg);color:var(--bg)}
-a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-
-/* pasek górny */
-.bar{border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;font-size:12px;color:var(--dim);letter-spacing:.04em}
-.bar .logo{color:var(--fg);font-weight:700;text-decoration:none}
-.bar .up{color:var(--dim);text-decoration:none}
-.bar .up:hover,.bar .up:focus-visible{color:var(--fg)}
-
-/* menu sekcji */
-.subnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.subnav .wrap{display:flex;gap:18px;overflow-x:auto;padding-block:11px;font-size:12px;scrollbar-width:none}
-.subnav .wrap::-webkit-scrollbar{display:none}
-.subnav a{white-space:nowrap;text-decoration:none;color:var(--dim);flex:none}
-.subnav a:hover,.subnav a:focus-visible{color:var(--fg)}
-
-/* hero */
-.hero .wrap{padding-block:72px 56px}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim);max-width:64ch;margin-bottom:20px}
-.status{border:1px solid var(--faint);padding:1px 8px;white-space:nowrap;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
-h1{font-size:clamp(36px,8vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:0 0 24px;text-wrap:balance}
-.cursor{display:inline-block;width:.55em;height:.85em;background:var(--fg);vertical-align:-.06em;margin-left:.08em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:52ch;margin:0;font-size:clamp(16px,2vw,19px);line-height:1.5;font-weight:300;text-wrap:pretty}
-.trail{font-size:13px;color:var(--dim);margin:20px 0 0;overflow-wrap:anywhere}
-.trail span{color:var(--faint);padding:0 4px}
-.plan-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:13px;font-variant-numeric:tabular-nums;border-top:1px dashed var(--faint);padding-top:14px;max-width:64ch}
-.plan-meta dt{color:var(--dim)}
-.plan-meta dd{margin:0}
-.facts{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px dashed var(--faint);max-width:64ch;display:grid;gap:10px;font-size:14px}
-.facts li{display:grid;grid-template-columns:4ch minmax(0,1fr);gap:12px;font-weight:300}
-.facts .flag{font-weight:700}
-.facts .warn,.facts .warn .flag{color:var(--dim)}
-
-/* sekcje */
-section.doc{padding-block:8px 64px;scroll-margin-top:56px}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px;font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-h2,h3{line-height:1.15;margin:0}
-.section-head h2{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--fg);text-transform:none}
-h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
-
-/* karty */
-.grid{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{min-width:0;padding:22px;background:var(--card);border:1px solid var(--faint)}
-.flight{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
-.flight .t{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.flight .c{font-size:12px;color:var(--dim)}
-.flight .line{flex:1;height:0;border-top:1px dashed var(--faint)}
-.meta{font-size:13px;color:var(--dim)}
-.btn{display:block;text-align:center;padding:12px 20px;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--fg);transition:background .15s,color .15s}
-.btn:hover,.btn:focus-visible{background:var(--bg);color:var(--fg);outline:none}
-.tag{display:inline-block;font-size:11px;padding:1px 8px;border:1px solid var(--faint);color:var(--dim);white-space:nowrap;text-transform:uppercase;letter-spacing:.08em}
-
-/* plan: mapa dnia nad kafelkiem tego dnia */
-.days{display:flex;flex-direction:column}
-.day{min-width:0;padding:22px;background:var(--card);border:1px solid var(--faint)}
-.day+.day{margin-top:32px}
-.day .d{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.day .d b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.day .d span{font-size:12px;color:var(--dim)}
-.day .foot{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.daymap{margin-top:32px;min-width:0}
-.daymap:first-child{margin-top:0}
-.daymap iframe{display:block;width:100%;height:360px;border:1px solid var(--faint);border-bottom:0;background:var(--card)}
-.mapbox{margin-bottom:24px}
-.gframe{display:block;width:100%;height:420px;border:1px solid var(--faint);background:var(--card)}
-.credit{color:var(--dim);font-size:12px;line-height:1.5;margin-top:10px;overflow-wrap:anywhere}
-.pins{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--faint)}
-.pin{font-size:12px;text-decoration:none;color:var(--fg);padding:4px 10px;border:1px solid var(--faint);transition:border-color .15s}
-.pin:hover,.pin:focus-visible{border-color:var(--fg);outline:none}
-.pin::after{content:" >";color:var(--dim)}
-.pin.route{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.pin.route::after{color:var(--bg)}
-.sched{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
-.sched td b{font-weight:700}
-.sched td{padding:8px 0;border-bottom:1px dashed var(--faint);vertical-align:top;text-align:left;font-weight:300}
-.sched td:first-child{white-space:nowrap;color:var(--dim);padding-right:14px;font-variant-numeric:tabular-nums;font-weight:400}
-.sched td:last-child{width:100%;white-space:normal;text-align:left;padding-left:0}
-.sched tr:last-child td{border-bottom:none}
-.stay{margin-top:14px;border:1px solid var(--faint);padding:14px;font-size:13px;min-width:0}
-.stay-h{margin-bottom:10px}
-.stay-r{display:grid;grid-template-columns:13ch minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px dashed var(--faint);font-weight:300}
-.stay-r span:first-child{color:var(--dim);font-weight:400}
-.stay-r b{font-weight:700}
-.stay-n{margin-top:10px;color:var(--dim);font-size:12px;font-weight:300}
-
-/* tabele */
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:9px 4px;border-bottom:1px dashed var(--faint);text-align:left;vertical-align:top;font-weight:300}
-th{font-weight:400;color:var(--dim);border-bottom:1px solid var(--faint)}
-td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
-tr.total td{font-weight:700;border-bottom:none}
-tr.sub td{font-size:12px;color:var(--dim);padding:3px 4px 3px 2ch;border-bottom:none}
-tr.sub td:last-child{padding-left:12px}
-tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
-.note{font-size:12px;color:var(--dim);margin:12px 0 0;font-weight:300}
-
-/* listy i zwroty */
-.tips{list-style:none;padding:0;margin:10px 0 0;font-size:14px;font-weight:300}
-.tips li{position:relative;padding-left:3ch;margin:8px 0}
-.tips li::before{content:"-";position:absolute;left:0;color:var(--dim)}
-.tips b{font-weight:700}
-.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
-.phr b{font-weight:700}
-
-/* tylko na czas szkicu: to, czego jeszcze nie wiemy */
-.todo{border:1px dashed var(--dim);padding:8px 12px;margin-top:12px;font-size:12px;color:var(--dim);font-weight:300}
-.todo::before{content:"[todo] ";color:var(--fg);font-weight:700}
-
-.logo-note{margin:14px 0 0}
-.logo-note img{display:block;max-width:100%;height:auto;background:#fff;padding:6px 10px}
-.logo-note figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
-
-.step{border-top:1px dashed var(--faint);padding:12px 0}
-.step h4{margin:0 0 8px;font-size:14px;font-weight:700}
-.step p{margin:8px 0;font-weight:300}
-.step .logo-note{margin:0 0 10px}
-
-.intro{margin:0 0 12px;font-weight:300}
-.intro b{font-weight:700}
-
-/* kawa */
-.coffee-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding:28px;border:1px dashed var(--dim)}
-.coffee-box>div{min-width:0;flex:1 1 320px}
-.coffee-box h2{font-size:clamp(22px,4vw,30px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
-.coffee-box p{margin:0;color:var(--dim);font-weight:300;max-width:52ch}
-.coffee-box .btn{display:inline-block;white-space:nowrap}
-
-/* stopka */
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--dim)}
-
-@media (max-width:900px){
-  .daymap iframe{height:240px}
-  .gframe{height:340px}
-}
-@media (max-width:600px){
-  body{font-size:14px}
-  .hero .wrap{padding-block:44px 36px}
-  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .card,.day{padding:18px}
-  .stay-r{grid-template-columns:minmax(0,1fr);gap:0}
-  .phr{grid-template-columns:minmax(0,1fr)}
-  .section-head span{display:none}
-  .coffee-box{padding:20px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .cursor{animation:none}
-}
-</style>
+<link rel="stylesheet" href="../../assets/styl.css">
+<link rel="stylesheet" href="../../assets/plan.css">
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="../../">~/podroz-niedroga</a>
-    <a class="up" href="../../#plany">&lt; wszystkie plany</a>
+    <a class="logo" href="../../index.html">~/podroz-niedroga</a>
+    <a class="up" href="../../index.html#plany">&lt; wszystkie plany</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <div class="card-top"><span>gruzja.html</span><span class="status">szkic</span></div>
+    <div class="card-top"><span>plan_gruzja.html</span><span class="status">szkic</span></div>
     <h1>Gruzja<span class="cursor" aria-hidden="true"></span></h1>
     <p class="lead">Tydzień autem w dużej pętli z Kutaisi: Udabno, Sighnaghi, Tbilisi, Kazbegi i powrót do Kutaisi.</p>
-    <p class="trail">WRO<span>→</span>KUT<span>→</span>Rustawi<span>→</span>Udabno<span>→</span>Sighnaghi<span>→</span>Tbilisi<span>→</span>Kazbegi<span>→</span>KUT</p>
+    <p class="trail">WRO<span>→</span><wbr>KUT<span>→</span><wbr>Rustawi<span>→</span><wbr>Udabno<span>→</span><wbr>Sighnaghi<span>→</span><wbr>Tbilisi<span>→</span><wbr>Kazbegi<span>→</span><wbr>KUT</p>
     <dl class="plan-meta">
       <dt>termin</dt><dd>17–24.05.2026</dd>
       <dt>noce</dt><dd>7</dd>
