@@ -1,0 +1,442 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Podróż niedroga</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap">
+<style>
+/* Układ: terminal — prompt u góry, lista plansów jako "pliki", stopka jak status bar */
+:root {
+  --bg: #000000;
+  --fg: #f2f2f2;
+  --dim: #8a8a8a;
+  --faint: #3a3a3a;
+  --line: #1f1f1f;
+  --card: #0a0a0a;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--fg); }
+body {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--fg); color: var(--bg); }
+a { color: inherit; }
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Pasek górny */
+.bar {
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+}
+.bar .logo { color: var(--fg); font-weight: 700; text-decoration: none; }
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.bar nav a { text-decoration: none; color: var(--dim); }
+.bar nav a:hover, .bar nav a:focus-visible { color: var(--fg); }
+
+/* Hero */
+.hero .wrap { padding-block: 72px 56px; }
+.prompt { color: var(--dim); font-size: 13px; margin: 0 0 20px; }
+.prompt b { color: var(--fg); font-weight: 400; }
+h1 {
+  font-size: clamp(36px, 8vw, 84px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.85em;
+  background: var(--fg);
+  vertical-align: -0.06em;
+  margin-left: 0.08em;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.quote {
+  margin: 0 0 20px;
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-style: italic;
+  color: var(--fg);
+  letter-spacing: 0.01em;
+}
+.quote-label { color: var(--dim); font-style: normal; }
+.lead {
+  max-width: 52ch;
+  color: var(--fg);
+  margin: 0;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+  font-weight: 300;
+  text-wrap: pretty;
+}
+.facts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--faint);
+  max-width: 64ch;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.facts li {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr);
+  gap: 12px;
+  font-weight: 300;
+}
+.facts .tag { color: var(--fg); font-weight: 700; }
+.facts .warn { color: var(--dim); }
+.facts .warn .tag { color: var(--dim); }
+.facts a { color: var(--fg); text-underline-offset: 3px; }
+.lead strong { color: var(--fg); font-weight: 400; }
+
+/* Lista planów */
+.plans .wrap { padding-block: 8px 80px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--faint);
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.card:hover, .card:focus-visible {
+  border-color: var(--fg);
+  background: #111;
+  outline: none;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.status {
+  border: 1px solid var(--faint);
+  padding: 1px 8px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+.status.on { border-color: var(--fg); color: var(--fg); }
+.card h2 {
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.route {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.route span { color: var(--faint); padding: 0 4px; }
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px dashed var(--faint);
+  padding-top: 14px;
+}
+.meta dt { color: var(--dim); }
+.meta dd { margin: 0; }
+.open {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--dim);
+}
+.card:hover .open, .card:focus-visible .open { color: var(--fg); }
+
+/* O mnie */
+.about .wrap { padding-block: 8px 80px; }
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.about-grid > div { min-width: 0; }
+.about h3 {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.about h3::before { content: "# "; color: var(--faint); }
+.about p {
+  margin: 0 0 14px;
+  max-width: 60ch;
+  font-weight: 300;
+}
+.about p:last-child { margin-bottom: 0; }
+.about strong { font-weight: 700; }
+
+/* Buy Me a Coffee */
+.coffee .wrap { padding-block: 0 80px; }
+.coffee-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 28px;
+  border: 1px dashed var(--dim);
+}
+.coffee-box > div { min-width: 0; flex: 1 1 320px; }
+.coffee-box h2 {
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.15;
+  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.coffee-box p { margin: 0; color: var(--dim); font-weight: 300; max-width: 52ch; }
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid var(--fg);
+  transition: background .15s, color .15s;
+}
+.btn:hover, .btn:focus-visible { background: var(--bg); color: var(--fg); outline: none; }
+
+/* Stopka jak status bar */
+footer { border-top: 1px solid var(--line); }
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-block: 18px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* Toast dla wydmuszek */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 10px 16px;
+  font-size: 13px;
+  max-width: calc(100% - 32px);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .about-grid { gap: 32px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid .card:last-child { grid-column: 1 / -1; }
+}
+/* Telefon */
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .bar nav { gap: 14px; }
+  .hero .wrap { padding-block: 44px 36px; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .grid .card:last-child { grid-column: auto; }
+  .card { padding: 18px; }
+  .section-head span:last-child { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .coffee-box { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  .card { transition: none; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#">~/podroz-niedroga</a>
+    <nav>
+      <a href="#plany">plany</a>
+      <a href="#">archiwum</a>
+      <a href="#o-mnie">o mnie</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Podróż niedroga<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="quote"><span class="quote-label">// nasze motto:</span> celem jest podróż niedroga</p>
+      <p class="lead">Cześć! Tu znajdziesz moje plany podróży: trasy, przejazdy, noclegi i budżety.</p>
+      <ul class="facts">
+        <li><span class="tag">[ok]</span><span>Wrzucam tylko to, co sam sprawdziłem na miejscu.</span></li>
+        <li><span class="tag">[ok]</span><span>Wszystko jest za darmo. Jeśli się przyda, <a href="#kawa">postaw mi kawę</a>.</span></li>
+        <li class="warn"><span class="tag">[!]</span><span>Nie jestem biurem podróży i nie biorę odpowiedzialności za Twój wyjazd. Dzielę się po prostu godzinami researchu.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plans" id="plany">
+    <div class="wrap">
+      <div class="section-head">
+        <span>3 plany</span>
+        <span>ostatnia zmiana: 07.11.2026</span>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="#maroko" data-plan="Maroko">
+          <div class="card-top"><span>plan_01.html</span><span class="status on">w drodze</span></div>
+          <h2>Maroko</h2>
+          <p class="route">WRO<span>→</span>RAK<span>→</span>Atlas<span>→</span>Marakesz</p>
+          <dl class="meta">
+            <dt>termin</dt><dd>20–27.11.2026</dd>
+            <dt>dni</dt><dd>8</dd>
+            <dt>osoby</dt><dd>2</dd>
+            <dt>transport</dt><dd>auto z wypożyczalni</dd>
+          </dl>
+          <span class="open">otwórz plan &gt;</span>
+        </a>
+
+        <a class="card" href="#listopadowka" data-plan="Listopadówka">
+          <div class="card-top"><span>plan_02.html</span><span class="status">gotowy</span></div>
+          <h2>Listopadówka</h2>
+          <p class="route">WRO<span>→</span>Kiszyniów<span>→</span>Naddniestrze<span>→</span>Bukareszt<span>→</span>Alicante</p>
+          <dl class="meta">
+            <dt>termin</dt><dd>29.10–08.11.2026</dd>
+            <dt>dni</dt><dd>11</dd>
+            <dt>kraje</dt><dd>4</dd>
+            <dt>transport</dt><dd>samolot, bus</dd>
+          </dl>
+          <span class="open">otwórz plan &gt;</span>
+        </a>
+
+        <a class="card" href="#islandia" data-plan="Islandia">
+          <div class="card-top"><span>plan_03.html</span><span class="status">archiwum</span></div>
+          <h2>Islandia</h2>
+          <p class="route">KEF<span>→</span>Snæfellsnes<span>→</span>Westfjords<span>→</span>KEF</p>
+          <dl class="meta">
+            <dt>termin</dt><dd>sierpień 2026</dd>
+            <dt>dni</dt><dd>10</dd>
+            <dt>powód</dt><dd>całkowite zaćmienie</dd>
+            <dt>transport</dt><dd>road trip</dd>
+          </dl>
+          <span class="open">otwórz plan &gt;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="o-mnie">
+    <div class="wrap">
+      <div class="section-head">
+        <span>o mnie</span>
+        <span>readme.txt</span>
+      </div>
+      <div class="about-grid">
+        <div>
+          <h3>kim jestem</h3>
+          <p>Cześć, tu Adam. Jak planuję wyjazd, to na serio: każdy dzień, każdy przejazd, godziny, noclegi, gdzie zjeść i ile to wszystko kosztuje. Lubię mieć to rozpisane, zanim wsiądę do samolotu.</p>
+          <p>Szkoda mi, żeby te godziny planowania leżały potem w szufladzie. Więc wrzucam je tutaj, może komuś oszczędzą trochę roboty.</p>
+        </div>
+        <div>
+          <h3>jak powstają plany</h3>
+          <p>Każdy plan zaczyna się od researchu. Ale to, co tu trafia, <strong>sam przejechałem i sprawdziłem</strong>. Dorzucam też swoje uwagi: co bym zmienił, na co uważać i dlaczego coś ułożyłem tak, a nie inaczej.</p>
+          <p>To nie są gotowe przepisy na wyjazd, tylko <strong>fundamenty</strong>. Najbardziej czasochłonna część jest zrobiona, a resztę każdy dopasuje pod siebie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coffee" id="kawa">
+    <div class="wrap">
+      <div class="coffee-box">
+        <div>
+          <h2>Plan się przydał?</h2>
+          <p>Jeśli zaoszczędziłem Ci kilka wieczorów z mapą i Excelem, możesz postawić mi kawę. Dzięki temu łatwiej ogarnąć kolejne trasy.</p>
+        </div>
+        <a class="btn" href="https://buymeacoffee.com/" target="_blank" rel="noopener">Buy me a coffee &gt;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>[ 51.11°N 17.03°E ] Wrocław</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let t;
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      toast.textContent = 'Plan "' + card.dataset.plan + '" — strona w budowie';
+      toast.hidden = false;
+      clearTimeout(t);
+      t = setTimeout(() => { toast.hidden = true; }, 2200);
+    });
+  });
+</script>
+
+</body></html>
