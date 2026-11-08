@@ -34,6 +34,7 @@
     </dl>
     <ul class="facts">
       <li><span class="flag">[ok]</span><span>Trasa przejechana na miejscu w maju 2026.</span></li>
+      <li><span class="flag">[i]</span><span>Dzień z przełącznikiem ma dwa widoki: plan pisze Adam, a wrażenia Kasia. Każdy kafelek przełączasz osobno.</span></li>
       <li class="warn"><span class="flag">[!]</span><span>Ceny i warunki są z tamtego okresu. Przed wyjazdem sprawdź aktualne.</span></li>
     </ul>
   </div>
@@ -106,8 +107,14 @@
   <div class="days">
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=Kutaisi+International+Airport&amp;daddr=Hotel+1870%2C+Kutaisi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 17.05"></iframe></div>
-    <div class="day">
-      <div class="d"><b>17</b><span>niedziela</span></div>
+    <div class="day" data-switch>
+      <div class="d"><b>17</b><span>niedziela</span>
+        <div class="day-switch" role="group" aria-label="Wybierz widok tego dnia">
+          <button type="button" data-side="plan" aria-pressed="true">plan</button>
+          <button type="button" data-side="impressions" aria-pressed="false">wrażenia</button>
+        </div>
+      </div>
+      <div class="side" data-for="plan">
       <h3>Przylot i odbiór auta</h3>
       <table class="sched">
         <tr><td>15:55</td><td>lot Wrocław → Kutaisi</td></tr>
@@ -145,7 +152,7 @@
         <div class="stay-r"><span>Parking</span><span>staliśmy na ulicy pod hotelem, pod samym oknem, i nie płaciliśmy. Pracownik wypożyczalni powiedział nam, że auto na kutaiskich numerach parkuje w Kutaisi za darmo, a tej uliczki i tak się nie sprawdza. To tylko jego słowa: nie znaleźliśmy tego w żadnym źródle. W centrum obowiązują opłaty, a dzienna ma być symboliczna (ok. 2 GEL według <a href="https://www.localrent.com/en/journal/georgia/articles/parking/" target="_blank" rel="noopener">Localrent</a>), dlatego upewnij się mailem do wypożyczalni (patrz sekcja Auto)</span></div>
         <div class="stay-r"><span>Ocena</span><span>Booking 9,3 / 592</span></div>
         <div class="stay-r"><span>Link</span><span><a href="https://www.booking.com/hotel/ge/1870.pl.html" target="_blank" rel="noopener">Booking</a></span></div>
-        <div class="stay-r"><span>Wrażenia</span><span><b>Serdecznie polecamy.</b> Hotel bardzo przyjemny. Obsługa szybko odpowiadała na WhatsAppie, więc późne zameldowanie przebiegło sprawnie. Pokój mały, ale przyjemny, a do tego fajna przestrzeń wspólna z małym, zadaszonym gankiem. Gdy wróciliśmy tu pod koniec wyjazdu, udało się wynegocjować niższą cenę niż na Bookingu</span></div>
+        <div class="stay-r"><span>Werdykt</span><span><b>Serdecznie polecamy.</b> Obsługa szybko odpowiada na WhatsAppie, a późne zameldowanie przebiegło sprawnie. Pokój mały. Przy powrocie warto negocjować cenę bezpośrednio</span></div>
       </div>
       <div class="stay">
         <div class="stay-h"><b>Po zameldowaniu: kolacja w Beer Museum</b></div>
@@ -158,11 +165,24 @@
         <div class="stay-r"><span>Ocena</span><span>Google 4,4 / 932</span></div>
       </div>
       <div class="pins"><a class="pin" href="https://www.google.com/maps/search/?api=1&query=Kutaisi%20International%20Airport" target="_blank" rel="noopener">Lotnisko Kutaisi</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=Hotel%201870%2C%20Kutaisi" target="_blank" rel="noopener">Hotel 1870</a><a class="pin" href="https://maps.app.goo.gl/YHFTSActgF1S7Sud9" target="_blank" rel="noopener">Beer Museum</a></div>
+    
+      </div>
+      <div class="side" data-for="impressions" hidden>
+        <h3>Pierwsza noc w Kutaisi</h3>
+        <p class="intro" style="margin-top:10px">Hotel 1870: Hotel bardzo przyjemny. Obsługa szybko odpowiadała na WhatsAppie, więc późne zameldowanie przebiegło sprawnie. Pokój mały, ale przyjemny, a do tego fajna przestrzeń wspólna z małym, zadaszonym gankiem. Gdy wróciliśmy tu pod koniec wyjazdu, udało się wynegocjować niższą cenę niż na Bookingu.</p>
+        <div class="todo">Kasia: dopisać swoimi słowami.</div>
+      </div>
     </div>
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=Hotel+1870%2C+Kutaisi&amp;daddr=Rustavi%2C+Georgia+to:Udabno%2C+Georgia&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 18.05"></iframe></div>
-    <div class="day">
-      <div class="d"><b>18</b><span>poniedziałek</span></div>
+    <div class="day" data-switch>
+      <div class="d"><b>18</b><span>poniedziałek</span>
+        <div class="day-switch" role="group" aria-label="Wybierz widok tego dnia">
+          <button type="button" data-side="plan" aria-pressed="true">plan</button>
+          <button type="button" data-side="impressions" aria-pressed="false">wrażenia</button>
+        </div>
+      </div>
+      <div class="side" data-for="plan">
       <h3>Kutaisi → Rustawi → bezdrożami do Udabno</h3>
       <p class="note">Mapa i link pokazują tylko przejazd przez Rustawi: Google nie poprowadzi odcinka bezdrożami, którym jechaliśmy.</p>
       <div class="todo">przebieg dnia, postoje, czas jazdy, gdzie zaczynają się bezdroża i jak się tam jechało.</div>
@@ -179,18 +199,33 @@
         <div class="stay-r"><span>Cena</span><span>97,71 zł za noc (Booking)</span></div>
         <div class="stay-r"><span>Ocena</span><span>Booking 8,5 / 60</span></div>
         <div class="stay-r"><span>Link</span><span><a href="https://www.booking.com/hotel/ge/wine-valley-sagarejo123.pl.html" target="_blank" rel="noopener">Booking</a></span></div>
-        <div class="stay-r"><span>Wrażenia</span><span><b>Polecamy, jeśli szukasz autentyczności.</b> To nocleg, który zapamiętaliśmy najbardziej: skromny, ale czysty dom rodziny, która chyba żyje z mleka. Na przywitanie krowa zastawiła nam bramę, po podwórku biegały świnie i inne zwierzęta, gospodyni doiła krowy, a na stole stały ich sery. Gospodarze są bardzo gościnni, a śniadanie i kolacja były bardzo dobre.</span></div>
+        <div class="stay-r"><span>Werdykt</span><span><b>Polecamy, jeśli szukasz autentyczności.</b> Skromny, ale czysty dom rodziny, a śniadanie i kolację robią gospodarze</span></div>
         <div class="stay-r"><span>Uwaga</span><span>Śpi się na piętrze ich domu, a łazienka, wspólna z właścicielami, jest na dole, na zewnątrz. Gospodarze nie mówią po angielsku, więc przyda się choć trochę rosyjskiego</span></div>
       </div>
       <div class="pins"><a class="pin route" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=Hotel%201870%2C%20Kutaisi&destination=Udabno%2C%20Georgia&waypoints=Rustavi%2C%20Georgia" target="_blank" rel="noopener">Trasa dnia</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=Oasis%20Club%20Cottages%2C%20Udabno%2C%20Georgia" target="_blank" rel="noopener">Oasis Club Cottages</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=wine%20valley%2C%20Udabno%2C%20Georgia" target="_blank" rel="noopener">wine valley</a></div>
+    
+      </div>
+      <div class="side" data-for="impressions" hidden>
+        <h3>Nocleg, który zapamiętaliśmy najbardziej</h3>
+        <p class="intro" style="margin-top:10px"><b>Polecamy, jeśli szukasz autentyczności.</b> To nocleg, który zapamiętaliśmy najbardziej: skromny, ale czysty dom rodziny, która chyba żyje z mleka. Na przywitanie krowa zastawiła nam bramę, po podwórku biegały świnie i inne zwierzęta, gospodyni doiła krowy, a na stole stały ich sery. Gospodarze są bardzo gościnni, a śniadanie i kolacja były bardzo dobre.</p>
+        <div class="todo">Kasia: dopisać swoimi słowami.</div>
+      </div>
     </div>
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=Udabno%2C+Georgia&amp;daddr=10+Baratashvili+street%2C+Sighnaghi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 19.05"></iframe></div>
-    <div class="day">
-      <div class="d"><b>19</b><span>wtorek</span></div>
+    <div class="day" data-switch>
+      <div class="d"><b>19</b><span>wtorek</span>
+        <div class="day-switch" role="group" aria-label="Wybierz widok tego dnia">
+          <button type="button" data-side="plan" aria-pressed="true">plan</button>
+          <button type="button" data-side="impressions" aria-pressed="false">wrażenia</button>
+        </div>
+      </div>
+      <div class="side" data-for="plan">
       <h3>Udabno → Sighnaghi, miasto zakochanych</h3>
-      <p class="intro" style="margin-top:10px">Sighnaghi to klimatyczne, urokliwe miasteczko, po którym przyjemnie się po prostu pokręcić. Wejdź na mury obronne i wieżyczkę, a potem przejdź się uliczkami.</p>
-      <p class="intro">Największe wrażenie robi jednak widok na miasto i góry, dlatego odjedź kawałek za miasto i znajdź kawiarnię albo restaurację z tarasem. My właśnie z takiej kawiarni mieliśmy piękny widok.</p>
+      <ul class="tips" style="margin-top:10px">
+        <li>Wejdź na mury obronne i wieżyczkę, a potem przejdź się uliczkami.</li>
+        <li>Najlepszy widok na miasto i góry jest spoza centrum: odjedź kawałek i znajdź kawiarnię albo restaurację z tarasem.</li>
+      </ul>
       <div class="todo">link do kawiarni, zdjęcia, mury obronne i wieżyczka, przejazd z Udabno.</div>
       <div class="stay">
         <div class="stay-h"><b>Jedzenie w Sighnaghi: Restaurant Qiziki</b></div>
@@ -205,17 +240,31 @@
         <div class="stay-r"><span>Cena</span><span>93,01 zł za noc (Booking)</span></div>
         <div class="stay-r"><span>Ocena</span><span>Booking 9,2 / 65</span></div>
         <div class="stay-r"><span>Link</span><span><a href="https://www.booking.com/hotel/ge/mango-guesthouse.pl.html" target="_blank" rel="noopener">Booking</a></span></div>
-        <div class="stay-r"><span>Wrażenia</span><span><b>Nocleg na plus.</b> Pokój mały i skromny, ale wystarczający, z łazienką w środku, a do tego fajny ganek. Rano przyszła pani i zrobiła konkretne śniadanie, w cenie noclegu. Dom stoi bezpośrednio przy ulicy, ale gdy tam byliśmy, panowała cisza: prawie nikt nie chodził i praktycznie nie jeździły auta</span></div>
+        <div class="stay-r"><span>Werdykt</span><span><b>Na plus.</b> Mały pokój z łazienką, śniadanie w cenie. Dom stoi przy ulicy, ale u nas było cicho</span></div>
       </div>
       <div class="pins"><a class="pin route" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=Udabno%2C%20Georgia&destination=10%20Baratashvili%20street%2C%20Sighnaghi" target="_blank" rel="noopener">Trasa dnia</a><a class="pin" href="https://www.google.com/maps?q=Restaurant+Qiziki,+6+Sarajishvili+street,+Sighnaghi+4200&amp;ftid=0x40468bffdbb579df:0x259f9d1501cae55a" target="_blank" rel="noopener">Restaurant Qiziki</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=10%20Baratashvili%20street%2C%20Sighnaghi" target="_blank" rel="noopener">MANGO Guesthouse</a></div>
+    
+      </div>
+      <div class="side" data-for="impressions" hidden>
+        <h3>Miasto zakochanych</h3>
+        <p class="intro" style="margin-top:10px">Sighnaghi to klimatyczne, urokliwe miasteczko, po którym przyjemnie się po prostu pokręcić. Największe wrażenie zrobił na nas widok na miasto i góry z kawiarni na tarasie.</p>
+        <p class="intro">MANGO Guesthouse: Pokój mały i skromny, ale wystarczający, z łazienką w środku, a do tego fajny ganek. Rano przyszła pani i zrobiła konkretne śniadanie, w cenie noclegu. Dom stoi bezpośrednio przy ulicy, ale gdy tam byliśmy, panowała cisza: prawie nikt nie chodził i praktycznie nie jeździły auta.</p>
+        <div class="todo">Kasia: dopisać swoimi słowami.</div>
+      </div>
     </div>
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=10+Baratashvili+street%2C+Sighnaghi&amp;daddr=31+Atoneli+Street%2C+Tbilisi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 20.05"></iframe></div>
-    <div class="day">
-      <div class="d"><b>20</b><span>środa</span></div>
+    <div class="day" data-switch>
+      <div class="d"><b>20</b><span>środa</span>
+        <div class="day-switch" role="group" aria-label="Wybierz widok tego dnia">
+          <button type="button" data-side="plan" aria-pressed="true">plan</button>
+          <button type="button" data-side="impressions" aria-pressed="false">wrażenia</button>
+        </div>
+      </div>
+      <div class="side" data-for="plan">
       <h3>Sighnaghi → targ → Tbilisi</h3>
-      <p class="intro" style="margin-top:10px"><b>Po drodze: targ.</b> Dość ciekawy i ładnie to wygląda, ale nas takie atrakcje nie kręcą. Dobry, żeby zabić czas. Jeśli masz inne opcje, my byśmy go pominęli, chyba że lubisz taki klimat.</p>
-      <p class="intro"><b>Tbilisi.</b> Nie jesteśmy fanami miast i wolimy naturę, więc przyjechaliśmy tu bez dużych oczekiwań i większego researchu, po prostu pochodzić i poczuć klimat. Miasto jest urokliwe i przyjemne, a my trochę tu poimprezowaliśmy. Co polecamy:</p>
+      <p class="intro" style="margin-top:10px"><b>Po drodze: targ.</b> Jeśli masz inne opcje, można go pominąć, chyba że lubisz taki klimat.</p>
+      <p class="intro"><b>Tbilisi: co polecamy</b></p>
       <ul class="tips">
         <li><b>Okienko z winem:</b> fajne miejsce, w którym kupisz wino prosto z okienka.</li>
         <li><b>Drinki u Peso:</b> fajne miejsce z drinkami. Właściciel to bardzo sympatyczny, obyty w świecie człowiek, z którym można długo porozmawiać.</li>
@@ -229,17 +278,31 @@
         <div class="stay-r"><span>Cena</span><span>81 GEL za noc (122,14 zł) bez śniadania, <b>tylko gotówką</b></span></div>
         <div class="stay-r"><span>Ocena</span><span>Booking 8,3 / 373</span></div>
         <div class="stay-r"><span>Link</span><span><a href="https://www.booking.com/hotel/ge/atoneli-apartment-t-39-bilisi.pl.html" target="_blank" rel="noopener">Booking</a></span></div>
-        <div class="stay-r"><span>Wrażenia</span><span>Chyba najwyższy standard na całym wyjeździe: całkiem duży pokój z łazienką i bezproblemowy kontakt z właścicielką</span></div>
+        <div class="stay-r"><span>Werdykt</span><span>Chyba najwyższy standard na całym wyjeździe: całkiem duży pokój z łazienką i bezproblemowy kontakt z właścicielką</span></div>
         <div class="stay-r"><span>Parking</span><span>Obiekt jest w kamienicy, a parkuje się na patio za szlabanem, który przy każdym wjeździe i wyjeździe otwiera właścicielka. Daj jej znać z wyprzedzeniem, bo chwilę to trwa. Sąsiad trochę się oburzał, że tam stoimy, ale właścicielka kazała się nim nie przejmować. W końcu: „Eta nie Polsza, eta Gruzja”</span></div>
       </div>
       <div class="pins"><a class="pin route" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=10%20Baratashvili%20street%2C%20Sighnaghi&destination=31%20Atoneli%20Street%2C%20Tbilisi" target="_blank" rel="noopener">Trasa dnia</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=Fabrika%20Tbilisi" target="_blank" rel="noopener">Fabrika</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=31%2F24%20Atoneli%20Street%2C%20Tbilisi%2C%20Georgia" target="_blank" rel="noopener">Atoneli Apartment hotel</a></div>
+    
+      </div>
+      <div class="side" data-for="impressions" hidden>
+        <h3>Miasto na chwilę</h3>
+        <p class="intro" style="margin-top:10px">Nie jesteśmy fanami miast i wolimy naturę, więc przyjechaliśmy do Tbilisi bez dużych oczekiwań i większego researchu, po prostu pochodzić i poczuć klimat. Miasto jest urokliwe i przyjemne, a my trochę tu poimprezowaliśmy.</p>
+        <p class="intro">Targ po drodze był dość ciekawy i ładnie wyglądał, ale nas takie atrakcje nie kręcą. Dobry, żeby zabić czas.</p>
+        <div class="todo">Kasia: dopisać swoimi słowami.</div>
+      </div>
     </div>
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=31+Atoneli+Street%2C+Tbilisi&amp;daddr=Chavchavadze+36%2C+Stepantsminda&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 21.05"></iframe></div>
-    <div class="day">
-      <div class="d"><b>21</b><span>czwartek</span></div>
+    <div class="day" data-switch>
+      <div class="d"><b>21</b><span>czwartek</span>
+        <div class="day-switch" role="group" aria-label="Wybierz widok tego dnia">
+          <button type="button" data-side="plan" aria-pressed="true">plan</button>
+          <button type="button" data-side="impressions" aria-pressed="false">wrażenia</button>
+        </div>
+      </div>
+      <div class="side" data-for="plan">
       <h3>Tbilisi → Stepancminda (Kazbegi)</h3>
-      <p class="intro" style="margin-top:10px"><b>Najlepszy dzień wyjazdu.</b> Największe wrażenie zrobiły na nas przepiękne widoki: sama Stepancminda i prowadząca do niej Gruzińska Droga Wojenna, główna trasa z Tbilisi przez Kaukaz.</p>
+      <p class="intro" style="margin-top:10px">Trasa prowadzi Gruzińską Drogą Wojenną, główną drogą z Tbilisi przez Kaukaz.</p>
       <p class="intro"><b>Na drodze uważaj.</b> Trzeba tu mieć trochę umiejętności za kierownicą:</p>
       <ul class="tips">
         <li>W asfalcie jest dużo dziur, na których można popsuć auto.</li>
@@ -254,9 +317,16 @@
         <div class="stay-r"><span>Cena</span><span>97,71 zł za noc (Booking)</span></div>
         <div class="stay-r"><span>Ocena</span><span>Booking 9,2 / 255</span></div>
         <div class="stay-r"><span>Link</span><span><a href="https://www.booking.com/hotel/ge/veranda-guesthouse.pl.html" target="_blank" rel="noopener">Booking</a></span></div>
-        <div class="stay-r"><span>Wrażenia</span><span><b>Bardzo polecamy.</b> Przepiękna weranda z widokiem na góry, jednym z najlepszych na wyjeździe. Praktycznie nikogo tam nie było, więc mieliśmy ją dla siebie. Wszystko za małe pieniądze</span></div>
+        <div class="stay-r"><span>Werdykt</span><span><b>Bardzo polecamy.</b> Weranda z widokiem na góry i mało ludzi, za małe pieniądze</span></div>
       </div>
       <div class="pins"><a class="pin route" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=31%20Atoneli%20Street%2C%20Tbilisi&destination=Chavchavadze%2036%2C%20Stepantsminda" target="_blank" rel="noopener">Trasa dnia</a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=Chavchavadze%2036%2C%20Stepantsminda" target="_blank" rel="noopener">Veranda Guesthouse</a></div>
+    
+      </div>
+      <div class="side" data-for="impressions" hidden>
+        <h3>Najlepszy dzień wyjazdu</h3>
+        <p class="intro" style="margin-top:10px">Największe wrażenie zrobiły na nas przepiękne widoki: sama Stepancminda i prowadząca do niej droga. W Veranda Guesthouse praktycznie nikogo nie było, więc mieliśmy przepiękną werandę dla siebie. To jeden z najlepszych widoków na wyjeździe.</p>
+        <div class="todo">Kasia: dopisać swoimi słowami.</div>
+      </div>
     </div>
 
     <div class="daymap"><iframe src="https://maps.google.com/maps?saddr=Chavchavadze+36%2C+Stepantsminda&amp;daddr=Russia-Georgia+Friendship+Monument+to:Stalin+Museum%2C+Gori+to:Hotel+1870%2C+Kutaisi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa dnia 22.05"></iframe></div>
@@ -392,5 +462,6 @@
   </div>
 </footer>
 
+<script src="../../assets/plan.js"></script>
 </body>
 </html>

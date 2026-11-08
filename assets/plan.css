@@ -124,3 +124,19 @@ tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Day card voice switch: plan (black), impressions (white) */
+.day-switch{position:relative;margin-left:auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--faint)}
+.day-switch::before{content:"";position:absolute;inset:0 auto 0 0;width:50%;background:var(--fg);transition:transform .35s cubic-bezier(.4,0,.2,1),background-color .35s}
+.day.is-impressions .day-switch::before{transform:translateX(100%)}
+.day-switch button{position:relative;font:inherit;font-size:12px;padding:6px 12px;min-height:32px;background:transparent;color:var(--dim);border:0;cursor:pointer;transition:color .35s}
+.day-switch button[aria-pressed="true"]{color:var(--bg);font-weight:700}
+.day-switch button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.day[data-switch],.day[data-switch] *{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.day.is-impressions{--bg:#ffffff;--fg:#111111;--dim:#555555;--faint:#c9c9c9;--line:#e2e2e2;--card:#ffffff;background:var(--card);color:var(--fg);border-color:#ffffff}
+.side.is-entering{animation:side-in .35s ease both}
+@keyframes side-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .day-switch::before,.day-switch button,.day[data-switch],.day[data-switch] *{transition:none}
+  .side.is-entering{animation:none}
+}
