@@ -1,4 +1,4 @@
-/* Strona główna */
+/* Home page */
 .bar nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .bar nav a { text-decoration: none; color: var(--dim); }
 .bar nav a:hover, .bar nav a:focus-visible { color: var(--fg); }
@@ -11,7 +11,7 @@
 }
 .quote-label { color: var(--dim); font-style: normal; }
 
-/* Lista planów */
+/* Plan list */
 .plans .wrap { padding-block: 8px 80px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .card {
@@ -52,7 +52,7 @@
 .open { margin-top: auto; font-size: 13px; color: var(--dim); }
 .card:hover .open, .card:focus-visible .open { color: var(--fg); }
 
-/* O mnie */
+/* About */
 .about .wrap { padding-block: 8px 80px; }
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .about-grid > div { min-width: 0; }
@@ -71,7 +71,7 @@
 
 .coffee .wrap { padding-block: 0 80px; }
 
-/* Komunikat o stronach w budowie */
+/* Under construction toast */
 .toast {
   position: fixed;
   left: 50%;

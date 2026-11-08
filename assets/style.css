@@ -1,4 +1,4 @@
-/* Wspólny styl całej strony: terminal, czerń, JetBrains Mono */
+/* Shared site style: terminal look, black, JetBrains Mono */
 :root {
   --bg: #000000;
   --fg: #f2f2f2;
@@ -32,7 +32,7 @@ a { color: inherit; text-underline-offset: 3px; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* Pasek górny */
+/* Top bar */
 .bar { border-bottom: 1px solid var(--line); }
 .bar .wrap {
   display: flex;
@@ -94,7 +94,7 @@ h1 {
 .facts .warn, .facts .warn .tag, .facts .warn .flag { color: var(--dim); }
 .facts a { color: var(--fg); }
 
-/* Elementy wspólne */
+/* Shared elements */
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -131,7 +131,7 @@ h1 {
 }
 .btn:hover, .btn:focus-visible { background: var(--bg); color: var(--fg); outline: none; }
 
-/* Kawa */
+/* Coffee box */
 .coffee-box {
   display: flex;
   justify-content: space-between;
@@ -151,7 +151,7 @@ h1 {
 }
 .coffee-box p { margin: 0; color: var(--dim); font-weight: 300; max-width: 52ch; }
 
-/* Stopka jak status bar */
+/* Status bar footer */
 footer { border-top: 1px solid var(--line); }
 footer .wrap {
   display: flex;
@@ -163,7 +163,7 @@ footer .wrap {
   color: var(--dim);
 }
 
-/* Telefon */
+/* Phone */
 @media (max-width: 600px) {
   body { font-size: 14px; }
   .hero .wrap { padding-block: 44px 36px; }
