@@ -140,3 +140,8 @@ tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
   .day-switch::before,.day-switch button,.day[data-switch],.day[data-switch] *{transition:none}
   .side.is-entering{animation:none}
 }
+
+/* Sub-card attached to a day (e.g. a park visited that day) */
+.day + .day.sub { margin-top: 12px; }
+.day.sub { border-left: 3px solid var(--fg); scroll-margin-top: 60px; }
+.day.sub .d b { font-size: 22px; }
