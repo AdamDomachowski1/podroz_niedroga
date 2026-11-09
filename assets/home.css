@@ -99,3 +99,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+
+/* Draft only: missing details */
+.todo-inline { color: var(--dim); border: 1px dashed var(--dim); padding: 0 6px; font-size: 12px; white-space: nowrap; }
