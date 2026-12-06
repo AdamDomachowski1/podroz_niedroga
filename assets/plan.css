@@ -146,5 +146,5 @@ tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
 .day.sub { border-left: 3px solid var(--fg); scroll-margin-top: 60px; }
 .day.sub .d b { font-size: 22px; }
 .photo-note{margin:14px 0 0}
-.photo-note img{display:block;width:100%;max-width:300px;height:auto}
+.photo-note img{display:block;max-width:100%;height:auto}
 .photo-note figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
