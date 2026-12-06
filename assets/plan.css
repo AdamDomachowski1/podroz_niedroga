@@ -148,3 +148,7 @@ tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
 .photo-note{margin:14px 0 0}
 .photo-note img{display:block;max-width:100%;height:auto}
 .photo-note figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.photos figure{margin:0;max-width:100%}
+.photos img{display:block;height:240px;width:auto;max-width:100%;object-fit:cover}
+.photos figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
