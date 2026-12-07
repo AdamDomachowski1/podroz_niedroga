@@ -150,5 +150,17 @@ tr.sub.last td{border-bottom:1px dashed var(--faint);padding-bottom:9px}
 .photo-note figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
 .photos{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .photos figure{margin:0;max-width:100%}
-.photos img{display:block;height:240px;width:auto;max-width:100%;object-fit:cover}
+.photos img{display:block;height:180px;width:auto;max-width:100%;object-fit:cover;cursor:zoom-in}
+.photos a{display:block}
 .photos figcaption{margin-top:6px;font-size:11px;color:var(--dim);font-weight:300}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:92vw;max-height:92vh}
+.lb img{max-width:92vw;max-height:86vh;width:auto;height:auto;display:block}
+.lb figcaption{margin-top:8px;font-size:12px;color:#bbb}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:inherit;font-size:34px;line-height:1;padding:12px 16px;cursor:pointer;opacity:.8}
+.lb button:hover{opacity:1}
+.lb button[hidden]{display:none}
+.lb-x{top:8px;right:8px}
+.lb-p{left:4px;top:50%;transform:translateY(-50%)}
+.lb-n{right:4px;top:50%;transform:translateY(-50%)}
